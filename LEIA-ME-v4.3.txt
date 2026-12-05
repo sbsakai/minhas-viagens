@@ -1,0 +1,9 @@
+MINHAS VIAGENS PWA — ATUALIZAÇÃO 4.3
+
+Instalação: faça um backup completo. Extraia o ZIP e substitua app.js, index.html, receipt.js e sw.js no mesmo GitHub Pages. Mantenha ocr-assets, licenças, manifesto e ícones existentes. Aguarde a publicação e confirme v4.3 no cabeçalho. Não limpe os dados do Safari. Não publique este LEIA-ME ou o ZIP.
+
+Correções: R&28,98, R& 28,98, R & 28,98 e variantes de largura Unicode são lidas como R$ 28,98 e BRL. Se o OCR separar R& e o valor em duas caixas, associa somente quando a posição e a confiança dão evidência suficiente. R& isolado não é valor/moeda automaticamente. Continuam as correções das versões 4.1/4.2, inclusive revisão obrigatória de R328,98, datas DE2, prefixo do estabelecimento, CNPJ e memória de categoria.
+
+Testes automatizados: R& com e sem espaço, caixas separadas próximas ou distantes, símbolos anteriores, valores conflitantes e baixa confiança. Teste com manipuladores reais do formulário em DOM simulado: entrada R&28,98 preenche 28.98 BRL, data e estabelecimento, mantém categoria memorizada; regressões da revisão de valor e salvamento também passaram. Não foi executado novo teste físico em Safari.
+
+O motor PaddleOCR, os modelos locais e o IndexedDB são os mesmos. Sem API paga ou mensalidade.
