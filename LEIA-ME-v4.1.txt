@@ -1,0 +1,17 @@
+MINHAS VIAGENS PWA — ATUALIZAÇÃO 4.1 (sobre a v4.0)
+
+1. Exporte um backup completo pelo aplicativo atual e guarde-o.
+2. Extraia o ZIP. No mesmo repositório e na mesma pasta de GitHub Pages, substitua os quatro arquivos: app.js, index.html, receipt.js e sw.js. NÃO substitua nem exclua a pasta ocr-assets, o manifest.json, os ícones ou as licenças. Esta atualização mantém os modelos da v4.0, já existentes no site.
+3. Faça o commit e aguarde a publicação verde em Actions. Não suba o ZIP em si nem este LEIA-ME.
+4. Feche e abra novamente o aplicativo, com internet. Confira se o cabeçalho indica v4.1. Se necessário aguarde e reabra mais uma vez. Não limpe Dados dos Sites do Safari nem remova o aplicativo: isso pode apagar os lançamentos.
+5. Confira se as viagens antigas continuam visíveis. Fotografe novamente o comprovante e toque em Reconhecer dados do recibo. Confira os campos antes de confirmar. A categoria permanece pendente se o estabelecimento for desconhecido e o recibo não indicar uma categoria; escolha-a uma vez para que o aplicativo a memorize.
+
+CORREÇÕES
+- Reconhecimento de Rs28,98, RS 28,98, R$28,98 e outras variantes do símbolo da moeda junto de um valor decimal. BRL automático quando uma evidência válida é lida; sem confundir RS isolado com moeda.
+- Remoção do prefixo numérico do nome do estabelecimento (exemplo: 1.477.110), somente quando o restante é um nome plausível.
+- Identificação de CNPJ pelo formato, mesmo com sigla OCR incorreta como IPJ. Exibição no status de leitura; não é um novo campo do banco.
+- Nome, moeda, valor, data e taxa de conversão preenchidos automaticamente. Retém a regra de seleção manual da categoria quando não há evidência suficiente; aprende a categoria confirmada.
+- Cache v4.1; os modelos e o motor 4.0 são exatamente os mesmos, podendo aproveitar o cache anterior. Banco IndexedDB continua minhas-viagens, versão 1, store data, chave state. Não há migração destrutiva.
+
+TESTES
+Executado teste automatizado com a transcrição exata das linhas e índices de confiança da captura do iPhone (posições aproximadas), além de casos de moeda, CNPJ incorreto, confiança baixa, identificadores e valores conflitantes. Resultado correto: R$ 28,98, BRL, 04/12/2026, 10:59, nome limpo e CNPJ lido, categoria em branco sem memória. Executado o manipulador real do botão Reconhecer no app.js em ambiente de DOM simulado, passando o resultado OCR transcrito, conferindo valores dos controles do formulário, gravação de 2.898 centavos, preservação do lançamento antigo e categoria lembrada após recarga. O navegador não pôde ser iniciado neste ambiente para repetir inferência ponta a ponta; não houve novo teste físico no iPhone. O PaddleOCR não foi modificado (motor e modelos conferidos por hash).
