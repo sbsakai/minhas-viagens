@@ -1,0 +1,17 @@
+MINHAS VIAGENS PWA — VERSÃO FINAL MANUAL 5.0
+
+1. Faça um backup completo pelo aplicativo atual e guarde o arquivo JSON.
+2. Extraia o ZIP. No mesmo repositório e pasta do GitHub Pages, substitua app.js, index.html e sw.js. Os arquivos manifest.json, icon.png e icon512.png já existentes podem ser mantidos ou substituídos pelas cópias idênticas deste ZIP. Não publique o próprio ZIP nem este LEIA-ME.
+3. Faça o commit e aguarde a publicação em Actions. Reabra o mesmo endereço ou ícone do aplicativo. Confira o cabeçalho v5.0 — Manual.
+4. Não limpe os dados dos sites do Safari, não mude o endereço e não desinstale o PWA. As viagens e comprovantes existentes vêm do mesmo banco local.
+
+USO
+Toque em + Lançar despesa. Preencha data, categoria, estabelecimento, local, valor e moeda. A foto do comprovante é opcional, apenas para documentação, sem reconhecimento de texto. Confira e confirme o lançamento.
+
+O PaddleOCR e seus modelos não são utilizados ou baixados. Se desejar, depois de verificar a publicação, pode retirar receipt.js e ocr-assets do repositório, pois são arquivos antigos não referenciados. Não é necessário apagar os dados ou cache do Safari.
+
+PRESERVAÇÃO
+IndexedDB mesmas configurações: minhas-viagens, versão 1, store data, chave state. Nenhuma exclusão ou migração de lançamentos. Histórico, diárias, câmbio, categorias, edição, fotos existentes, backup/restauração, relatório e CSV são mantidos. Não há reconhecimento de imagem nem sugestão automática por imagem. O aplicativo permanece gratuito, sem servidor ou API de reconhecimento.
+
+TESTES
+Validação automatizada com os manipuladores reais do aplicativo em DOM e banco simulados: leitura de registro v4.x com foto, lançamento manual sem foto e com foto opcional (decodificador simulado), bloqueio de gravação enquanto a foto é preparada, reabertura, preservação de dados legados, backup JSON, exportação CSV e acionamento de impressão. Verificada ausência de referências ao motor de reconhecimento. Não foi realizado novo teste físico no iPhone.
