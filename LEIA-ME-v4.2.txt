@@ -1,0 +1,15 @@
+MINHAS VIAGENS PWA — ATUALIZAÇÃO 4.2 (sobre a v4.0 ou v4.1)
+
+1. Exporte um backup completo pelo aplicativo atual.
+2. Extraia o ZIP. No mesmo repositório e pasta do GitHub Pages, substitua app.js, index.html, receipt.js e sw.js. Não exclua nem substitua ocr-assets, manifest.json, ícones ou licenças. Não publique o ZIP nem este LEIA-ME.
+3. Faça o commit e aguarde a publicação em Actions. Reabra o aplicativo com internet e confira o cabeçalho v4.2. Não apague Dados dos Sites do Safari nem remova o PWA.
+4. Selecione a fotografia e toque em Reconhecer dados do recibo. Confira os campos. Se houver alerta de valor ambíguo, compare com o papel e confirme o valor correto ao salvar. Categoria desconhecida continua manual e será memorizada após confirmação.
+
+CORREÇÕES
+- A captura do Safari mostrava R328,98. Em recibo PagBank com evidência de cartão/débito, o OCR pode ter lido o símbolo $ como 3. A versão 4.2 sugere 28,98 e mostra a alternativa 328,98; não salva sem confirmação explícita. Um valor claramente escrito R$328,98 continua sendo 328,98. Sem contexto suficiente, a leitura ambígua não é usada.
+- 04/DE2/2026 é interpretado como 04/DEZ/2026, com verificação de data válida e aviso no status.
+- Remove prefixos numéricos com ponto ou vírgula antes do nome. Continua reconhecendo o CNPJ pelo formato mesmo com sigla errada.
+- Motor e modelos PaddleOCR permanecem exatamente iguais; banco IndexedDB, backup, categorias, histórico e demais funções preservados. O cache 4.2 reutiliza exclusivamente os componentes OCR invariáveis das versões 4.0/4.1.
+
+TESTES
+Transcrição da captura do Safari e da leitura anterior (posições aproximadas), casos de valor ambíguo/valor explícito, data inválida, confiança baixa, categoria e regressão. O código real dos manipuladores do botão e formulário foi exercitado em DOM simulado: preencheu valor 28,98, BRL, data 04/12/2026 e nome, exibiu CNPJ e aviso, bloqueou a gravação quando o valor não foi confirmado, gravou os 2.898 centavos após confirmação, preservou o lançamento antigo e recuperou a categoria. Ainda não foi realizado novo teste físico no Safari/Chrome do iPhone.
