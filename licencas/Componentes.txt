@@ -1,0 +1,20 @@
+PaddleOCR.js 0.4.2 — PaddlePaddle Authors — Apache License 2.0
+https://github.com/PaddlePaddle/PaddleOCR
+
+PP-OCRv6_tiny_det e PP-OCRv6_tiny_rec — PaddleOCR, fornecidos no repositório oficial de modelos PaddleX. Arquivos originais, sem alterações:
+https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_tiny_det_onnx_infer.tar
+https://paddle-model-ecology.bj.bcebos.com/paddlex/official_inference_model/paddle3.0.0/PP-OCRv6_tiny_rec_onnx_infer.tar
+
+ONNX Runtime Web 1.24.3 — Microsoft Corporation — MIT
+https://github.com/microsoft/onnxruntime
+
+OpenCV.js 4.10.0-release.1 (@techstark/opencv-js) — Apache License 2.0
+https://github.com/TechStark/opencv-js
+
+js-yaml 4.3.2 — MIT
+https://github.com/nodeca/js-yaml
+
+clipper-lib 6.4.2 — Angus Johnson 2010–2017, tradução JavaScript por Timo — Boost Software License 1.0
+https://www.boost.org/LICENSE_1_0.txt
+
+Engine empacotado com esbuild 0.25.12. Componentes são distribuídos sob suas licenças originais; avisos adicionais constam no módulo compilado e nos repositórios de origem. A variante CPU do ONNX Runtime Web foi escolhida para evitar dependência de WebGPU e reduzir a transferência.

@@ -1,0 +1,25 @@
+MINHAS VIAGENS PWA — ATUALIZAÇÃO 4.0
+
+INSTALAÇÃO (GitHub Pages)
+1. No iPhone, na versão existente, toque em Exportar backup completo. Guarde o JSON em Arquivos.
+2. Extraia este ZIP no computador. No mesmo repositório GitHub e na mesma pasta de publicação usada antes, substitua app.js, index.html, sw.js e acrescente receipt.js e as pastas inteiras ocr-assets e licencas. Os arquivos manifest.json e os dois ícones são cópias originais da primeira versão; podem ser mantidos ou substituídos pelas cópias idênticas deste ZIP. Mantenha este LEIA-ME-v4.txt apenas no computador, pois contém o resumo de seu recibo de teste. Nunca mude o endereço da aplicação para preservar os dados locais.
+3. Faça o commit e aguarde a execução verde de Pages build and deployment, em Actions. Pelo GitHub: Add file > Upload files, arraste os arquivos e pastas indicados no passo 2; não envie o ZIP como arquivo do site. Se o navegador rejeitar arquivos grandes, envie via Git/GitHub Desktop.
+4. Com internet, abra o mesmo endereço no Safari. Feche e reabra o app se ainda mostrar v3.0; aguarde a atualização do service worker. Confira o cabeçalho v4.0. NÃO apague Dados dos Sites, NÃO desinstale o PWA e NÃO restaure o backup se as viagens estiverem presentes.
+5. Confirme que seus lançamentos anteriores aparecem. Se não aparecerem, pare antes de criar ou restaurar dados; confirme que está no endereço e perfil originais. O backup pode restaurar os registros caso necessário, mas substitui os dados atuais.
+
+UTILIZAÇÃO
+Digitalizar recibo > tire uma foto ou selecione uma imagem > Reconhecer dados do recibo. Aguarde a primeira leitura; o OCR precisa baixar os componentes hospedados junto do aplicativo. A análise roda no aparelho e não envia a foto para uma API. Não exige chave, mensalidade ou conta de OCR. Confira valor, data, moeda e estabelecimento; selecione a categoria se faltar. O horário aparece no status quando identificado, sem mudar o formato histórico dos lançamentos. Confirme para salvar. A categoria confirmada fica associada ao nome normalizado do estabelecimento, inclusive entre viagens, e entra no backup.
+
+PRESERVAÇÃO
+O nome do IndexedDB continua minhas-viagens, versão 1, store data, chave state. Os dados existentes são lidos sem migração destrutiva. O novo campo merchantMemory é opcional; backups antigos continuam válidos. Fotos, histórico, diárias, categorias, câmbio, relatórios, CSV e edição manual são mantidos. A atualização do cache não apaga o IndexedDB. Backup completo antes de atualizar continua essencial.
+
+TECNOLOGIA E LIMITAÇÕES
+PaddleOCR.js oficial 0.4.2, PP-OCRv6 tiny (detecção e reconhecimento, português incluso), ONNX Runtime Web 1.24.3 em WebAssembly, uma thread, sem WebGPU, sem COOP/COEP. Modelos e runtime incluídos localmente; dependências empacotadas, nada a instalar no GitHub Pages. A primeira carga exige conexão; leituras seguintes podem funcionar offline quando os arquivos já estiverem no cache, mas Safari pode eliminar o cache. Safari/iPhone reais ainda não foram testados. Fotos grandes são limitadas a 2000 pixels no armazenamento e 1280 na detecção; fotos desfocadas, HEIC não decodificável, sombra, rotação e texto pequeno podem falhar. Use JPEG ou captura de tela se a imagem não abrir. Sem OCR a digitação manual permanece disponível. Confiança por linha não é probabilidade de acerto dos campos. Campos incertos ou ambiguamente reconhecidos ficam em branco; não há consulta a CNPJ ou geolocalização. A memória aprende por nome, não por CNPJ, e não classifica um estabelecimento desconhecido sem evidência de texto.
+
+VALIDAÇÃO
+Teste automatizado de extração com caixas sintéticas do PagBank: R$ 28,98, 04/12/2026 às 10:59, GILMAR APARECIDO FERREIRA CRUZ, BRL, sem categoria. Testados também memória, baixa confiança, totais conflitantes, data inválida e separador ambíguo. Teste real no Edge/Windows: imagem SINTÉTICA desenhada com os dados de referência; PaddleOCR executou localmente via WASM (7 linhas), leu os campos acima corretamente, sem preencher categoria. Confiança OCR por linha: valor 96,7%, data 96,3%, estabelecimento 97,5%. Também foi testado o fluxo da interface: carregamento de um banco sintético no formato v3, lançamento antigo preservado, novo lançamento manual, recarga do aplicativo, seleção da foto, OCR e preenchimento da categoria lembrada. Os cinco componentes do OCR foram encontrados no cache após a leitura. A foto original do histórico não estava disponível neste ambiente; o resultado não equivale a validar a fotografia original, nem o iPhone.
+
+FONTES
+https://github.com/PaddlePaddle/PaddleOCR/tree/main/paddleocr-js
+https://github.com/paddlepaddle/paddleocr/blob/main/docs/version3.x/inference_deployment/cross_platform/browser.en.md
+https://onnxruntime.ai/docs/tutorials/web/

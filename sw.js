@@ -1,1 +1,8 @@
-const CACHE='viagens-v3';self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(['./','./index.html','./app.js?v=3','./manifest.json','./icon.png','./icon512.png'])).then(()=>self.skipWaiting())));self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));self.addEventListener('fetch',e=>{if(e.request.method!=='GET')return;const u=new URL(e.request.url);if(u.origin!==self.location.origin&&!['cdn.jsdelivr.net','tessdata.projectnaptha.com'].includes(u.hostname))return;e.respondWith(caches.open(CACHE).then(async c=>{let r=await c.match(e.request);if(r)return r;try{r=await fetch(e.request);if(r.ok||r.type==='opaque')await c.put(e.request,r.clone());return r}catch(err){if(u.origin!==self.location.origin){let old=await caches.match(e.request);if(old)return old}throw err}}))});
+const CACHE='viagens-v4';
+const SHELL=['./','./index.html','./app.js?v=4','./receipt.js?v=4','./manifest.json','./icon.png','./icon512.png'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{const u=new URL(e.request.url);if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(self.registration.scope))return;
+ e.respondWith((async()=>{const c=await caches.open(CACHE);if(e.request.mode==='navigate'){try{const r=await fetch(e.request,{cache:'no-store'});if(r.ok){await c.put('./index.html',r.clone());return r}}catch{}return await c.match('./index.html')||Response.error()}
+ const cached=await c.match(e.request);if(cached)return cached;const r=await fetch(e.request);if(r.ok)try{await c.put(e.request,r.clone())}catch{}return r})());
+});
