@@ -1,6 +1,6 @@
 // Manual-only release. Caches the application shell, not receipt images or an OCR engine.
-const CACHE='viagens-v5-manual';
-const SHELL=['./','./index.html','./app.js?v=5.0','./manifest.json','./icon.png','./icon512.png'];
+const CACHE='viagens-v51-inter';
+const SHELL=['./','./index.html','./app.js?v=5.1','./manifest.json','./icon.png','./icon512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting())));
 self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch',e=>{const u=new URL(e.request.url),scope=self.registration.scope;if(e.request.method!=='GET'||u.origin!==self.location.origin||!u.href.startsWith(scope))return;
